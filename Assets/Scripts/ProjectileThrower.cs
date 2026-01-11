@@ -11,6 +11,8 @@ public class ProjectileThrower : MonoBehaviour
 
     [Header("Launch")]
     [SerializeField, Min(0f)] private float spawnOffset = 0.3f;
+    [SerializeField] private float verticalOffset = 0f;
+    [SerializeField] private float pitchOffsetDegrees = 0f;
     [SerializeField] private float launchForce = 500f;
     [SerializeField] private bool useGravity = true;
 
@@ -102,7 +104,11 @@ public class ProjectileThrower : MonoBehaviour
         }
 
         Vector3 forward = origin.forward;
-        Vector3 spawnPosition = origin.position + forward * spawnOffset;
+        if (Mathf.Abs(pitchOffsetDegrees) > 0.001f)
+        {
+            forward = Quaternion.AngleAxis(pitchOffsetDegrees, origin.right) * forward;
+        }
+        Vector3 spawnPosition = origin.position + forward * spawnOffset + origin.up * verticalOffset;
         Quaternion spawnRotation = Quaternion.LookRotation(forward, Vector3.up);
         GameObject projectileInstance = Instantiate(projectilePrefab, spawnPosition, spawnRotation);
 

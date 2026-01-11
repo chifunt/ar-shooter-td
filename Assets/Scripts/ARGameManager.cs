@@ -13,6 +13,7 @@ public class ARGameManager : MonoBehaviour
         {
             arCamera = Camera.main;
         }
+
     }
 
     private void Start()
@@ -28,6 +29,8 @@ public class ARGameManager : MonoBehaviour
             return;
         }
 
+        GameScore.Reset();
+
         if (enemySpawner != null)
         {
             enemySpawner.SetTarget(arCamera.transform);
@@ -39,4 +42,5 @@ public class ARGameManager : MonoBehaviour
             projectileThrower.SetOrigin(arCamera.transform);
         }
     }
+
 }

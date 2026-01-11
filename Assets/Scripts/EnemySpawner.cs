@@ -6,6 +6,7 @@ public class EnemySpawner : MonoBehaviour
     [Header("Setup")]
     [SerializeField] private Transform target;
     [SerializeField] private GameObject enemyPrefab;
+    [SerializeField] private PlayerHealth playerHealth;
 
     [Header("Spawn Tuning")]
     [SerializeField, Min(0f)] private float enemyMoveSpeed = 1.5f;
@@ -20,6 +21,11 @@ public class EnemySpawner : MonoBehaviour
         if (target == null && Camera.main != null)
         {
             target = Camera.main.transform;
+        }
+
+        if (playerHealth == null)
+        {
+            playerHealth = FindFirstObjectByType<PlayerHealth>();
         }
     }
 
@@ -91,7 +97,7 @@ public class EnemySpawner : MonoBehaviour
         GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, lookRotation);
         if (enemyObject.TryGetComponent(out Enemy enemy))
         {
-            enemy.Initialize(target, enemyMoveSpeed);
+            enemy.Initialize(target, enemyMoveSpeed, playerHealth);
         }
     }
 

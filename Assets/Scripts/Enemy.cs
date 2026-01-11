@@ -6,10 +6,13 @@ public class Enemy : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 1f;
     [SerializeField, Min(0f)] private float reachDistance = 0.2f;
 
-    public void Initialize(Transform targetTransform, float speed)
+    private PlayerHealth playerHealth;
+
+    public void Initialize(Transform targetTransform, float speed, PlayerHealth health)
     {
         target = targetTransform;
         moveSpeed = Mathf.Max(0f, speed);
+        playerHealth = health;
     }
 
     private void Awake()
@@ -29,6 +32,11 @@ public class Enemy : MonoBehaviour
 
         if (Vector3.Distance(transform.position, target.position) <= reachDistance)
         {
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(1);
+            }
+
             Destroy(gameObject);
             return;
         }
@@ -45,6 +53,7 @@ public class Enemy : MonoBehaviour
             Destroy(projectile.gameObject);
         }
 
+        GameScore.AddScore(1);
         Destroy(gameObject);
     }
 }
