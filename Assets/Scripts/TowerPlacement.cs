@@ -85,6 +85,7 @@ public class TowerPlacement : MonoBehaviour
         Pose hitPose = hit.pose;
         Transform parent = TryCreateAnchor(hitPose, hit)?.transform;
         Instantiate(towerPrefab, hitPose.position, hitPose.rotation, parent);
+        GameAudio.Instance?.PlayTowerPlace(hitPose.position);
     }
 
     private bool TapStartedThisFrame(out Vector2 screenPosition)

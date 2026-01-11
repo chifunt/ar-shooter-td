@@ -13,6 +13,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField, Min(0.1f)] private float spawnRadius = 3.5f;
     [SerializeField, Min(0.1f)] private float spawnInterval = 2f;
     [SerializeField] private bool autoStart = true;
+    [SerializeField, Min(0.1f)] private float minScaleMultiplier = 0.9f;
+    [SerializeField, Min(0.1f)] private float maxScaleMultiplier = 1.1f;
 
     private Coroutine spawnRoutine;
 
@@ -95,6 +97,8 @@ public class EnemySpawner : MonoBehaviour
         Quaternion lookRotation = Quaternion.LookRotation((target.position - spawnPosition).normalized, Vector3.up);
 
         GameObject enemyObject = Instantiate(enemyPrefab, spawnPosition, lookRotation);
+        float scaleMultiplier = Random.Range(minScaleMultiplier, maxScaleMultiplier);
+        enemyObject.transform.localScale *= scaleMultiplier;
         if (enemyObject.TryGetComponent(out Enemy enemy))
         {
             enemy.Initialize(target, enemyMoveSpeed, playerHealth);

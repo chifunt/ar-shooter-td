@@ -30,10 +30,12 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(0, currentHealth - amount);
         UpdateHpText();
+        GameAudio.Instance?.PlayPlayerDamaged(transform.position);
 
         if (currentHealth == 0)
         {
             isDead = true;
+            GameAudio.Instance?.PlayPlayerDeath(transform.position);
             if (gameOverUI != null)
             {
                 gameOverUI.Show();

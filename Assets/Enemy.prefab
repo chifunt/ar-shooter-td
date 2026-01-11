@@ -120,6 +120,13 @@ MonoBehaviour:
   target: {fileID: 0}
   moveSpeed: 1
   reachDistance: 0.2
+  enableSquashStretch: 1
+  minSquashStretchDuration: 0.3
+  maxSquashStretchDuration: 1
+  horizontalScaleMultiplier: 0.9
+  verticalScaleMultiplier: 1.1
+  squashStretchEase: 10
+  deathEffectPrefab: {fileID: 1406016549180116494, guid: d8b6a09fe8800426d885c34be738d828, type: 3}
 --- !u!1001 &7664953157703384906
 PrefabInstance:
   m_ObjectHideFlags: 0

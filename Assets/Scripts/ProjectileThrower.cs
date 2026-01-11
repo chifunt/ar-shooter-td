@@ -111,6 +111,7 @@ public class ProjectileThrower : MonoBehaviour
         Vector3 spawnPosition = origin.position + forward * spawnOffset + origin.up * verticalOffset;
         Quaternion spawnRotation = Quaternion.LookRotation(forward, Vector3.up);
         GameObject projectileInstance = Instantiate(projectilePrefab, spawnPosition, spawnRotation);
+        GameAudio.Instance?.PlayPlayerShoot(spawnPosition);
 
         if (projectileInstance.TryGetComponent(out Rigidbody rb))
         {

@@ -56,6 +56,7 @@ public class Tower : MonoBehaviour
 
         TowerProjectile projectile = Instantiate(projectilePrefab, spawnPoint.position, rotation);
         projectile.Launch(direction);
+        GameAudio.Instance?.PlayTowerShoot(spawnPoint.position);
     }
 
     private Enemy FindClosestEnemy()
